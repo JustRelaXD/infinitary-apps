@@ -2,6 +2,7 @@ package com.getinfinitary.app.journeys
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
+import com.getinfinitary.kit.JoinLink
 import com.getinfinitary.kit.PhoneMessages
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -21,7 +22,18 @@ import org.junit.runner.RunWith
  */
 @RunWith(AndroidJUnit4::class)
 class JoinAndReadJourney : Journey() {
-    // One test: the join link works once, so the steps below read the one home the first step joined.
+    // #3254: Android 10–12 lack the byte stream Charset overload available on the build JVM.
+    @Test
+    fun readsAnEscapedAddressFromAScannedOrPastedLink() {
+        val pin = "a".repeat(43)
+        val code = "b".repeat(43)
+        val link = JoinLink.parse("infinitary://join?as=view&at=studio.local%3A47623&key=$pin&code=$code")
+        assertEquals(listOf("studio.local:47623"), link.addresses)
+        assertEquals(pin, link.pin)
+        assertEquals(code, link.code)
+    }
+
+    // The real join link works once, so these steps share one test home.
     @Test fun joinsAndReads() {
         joinAndReadTheCards()
         keepOneConnectionWhenIdleOrStreamedTo()

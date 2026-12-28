@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "android-join-api29",
+      "kind": "fix",
+      "area": "devices",
+      "title": "Join a computer on Android 10 through 12",
+      "body": "On Android 10, 11 and 12, the app could close when you scanned a code, pasted a link or joined by address. It now reads the invitation on those phones.",
+      "noPicture": "The join screen looks the same. The fix keeps the app open while it reads the invitation.",
+      "provenance": { "origin": "change" }
+    }
+  ],
+  "exclusions": []
+}
